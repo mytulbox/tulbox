@@ -12,7 +12,7 @@ var TIERS = {
    Spell check before committing. */
 var WEEK_LABEL = 'Week 1 · Jan 4-10';
 var WEEK = [
-  {day:'Mon', name:'Push Day', focus:'Upper push', mins:40,
+  {day:'Mon', name:'Push Day', focus:'Upper push', mins:60,
    note:'Start with the primer circuit, then press heavy, then finish on the rings.',
    moves:[
     ['Primer: Bird dogs','Primer circuit. Complete all four moves, 5 rounds.','15 reps'],
@@ -23,7 +23,7 @@ var WEEK = [
     ['Barbell bench press','Primary lift. Controlled lowering.','3 × 8'],
     ['Ring push-up','Auxiliary.','3 × 15'],
     ['Ring skull crusher','Auxiliary.','3 × 15']]},
-  {day:'Tue', name:'Pull Day', focus:'Pull', mins:40,
+  {day:'Tue', name:'Pull Day', focus:'Pull', mins:60,
    note:'Open up the spine, then pull heavy and finish with upper back and grip work.',
    moves:[
     ['Primer: Spine openers','Primer circuit. Complete all four moves, 5 rounds.','15 reps'],
@@ -34,7 +34,7 @@ var WEEK = [
     ['Barbell rows','Primary lift. Flat back.','3 × 8'],
     ['Face pulls','Auxiliary.','3 × 20'],
     ['Farmer carry shrugs','Auxiliary. Hold heavy, shrug and squeeze.','3 × 20']]},
-  {day:'Wed', name:'Recovery', focus:'Recover', mins:30,
+  {day:'Wed', name:'Recovery', focus:'Recover', mins:60,
    note:'Move easy, open up the hips, and let the body recover.',
    moves:[
     ['Primer: Bird dogs','Primer circuit. Complete all four moves, 3 rounds.','10 reps'],
@@ -45,7 +45,7 @@ var WEEK = [
     ['Alternating lat stretch','Primary movement.','10 reps'],
     ['Military extend and flex','Auxiliary.','5 × 5'],
     ['Foam roller','Slow passes. Pause on tight spots.','At your pace']]},
-  {day:'Thu', name:'Leg Day', focus:'Legs', mins:40,
+  {day:'Thu', name:'Leg Day', focus:'Legs', mins:60,
    note:'Warm up the hips and legs, then squat and lunge, then finish with single-leg work.',
    moves:[
     ['Primer: PVC squats','Primer circuit. Complete all four moves, 5 rounds.','10 reps'],
@@ -56,7 +56,7 @@ var WEEK = [
     ['Barbell lunges','Primary lift.','3 × 8'],
     ['Alternating lateral squats','Auxiliary.','3 × 10'],
     ['Jumping Bulgarians','Auxiliary. Explosive on the way up.','3 × 8']]},
-  {day:'Fri', name:'Full Body', focus:'Full body', mins:40,
+  {day:'Fri', name:'Full Body', focus:'Full body', mins:60,
    note:'Core primer, a five-round conditioning circuit, and 100-rep arm finishers.',
    moves:[
     ['Primer: Butterfly sit-ups','Primer circuit. Complete all four moves, 5 rounds.','20 reps'],
