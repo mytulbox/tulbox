@@ -10,7 +10,7 @@ var TIERS = {
    - moves:[...]                   (one list shared by both setups)
    Each move is ['Exercise', 'Instructions', 'Sets x Reps'].
    Spell check before committing. */
-var WEEK_LABEL = 'Week 46 · Nov 9 – 15';
+var WEEK_LABEL = 'Week 1 · Jan 4-10 ';
 var WEEK = [
   {day:'Mon', name:'Push and Plank', focus:'Upper push', mins:35,
    note:'Press, plank, and chest work, then a three-minute burpee finisher. Controlled reps.',
