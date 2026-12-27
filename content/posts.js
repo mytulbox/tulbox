@@ -1,6 +1,23 @@
-/* EDIT HERE: journal posts */
+/* EDIT HERE: journal posts. Newest first.
+   Each post:
+   - tag:   small category label
+   - date:  shown on the card and in the article, for example 'Jan 05'
+   - title: the headline
+   - text:  one or two sentence teaser for the card (use 'single quotes' and write don\'t for apostrophes)
+   - art:   a 3 to 5 character label for the card image
+   - body:  the full article, between backticks. Apostrophes and line breaks are fine here.
+            A blank line starts a new paragraph. A line starting with ## is a subheading.
+   A post with no body still shows as a card, but nothing opens when you click it.
+
+   Template to copy:
+   {tag:'Habits', date:'Jan 05', title:'Your title', text:'One or two sentence teaser.', art:'5AM',
+    body:`First paragraph.
+
+Second paragraph.
+
+## A subheading
+
+More text.`},
+*/
 var POSTS = [
-  {tag:'Planning', date:'Oct 16', title:'The 15-minute rule', text:'Why lining up 15 min projects beats a perfect plan when the calendar is full.', art:'PLAN'},
-  {tag:'TULS', date:'Oct 12', title:'First 5 buys for a garage gym', text:'What to purchase in what order, and what to skip.', art:'TULS'},
-  {tag:'Habits', date:'Oct 08', title:'Train before the house wakes up', text:'A 5:00 AM routine that survives travel, kids, and bad sleep.', art:'5AM'}
 ];
