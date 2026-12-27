@@ -50,11 +50,66 @@ document.getElementById('panel').addEventListener('click', function(e){
   if(e.target.id === 'mark'){ done[sel] = !done[sel]; save(); render(); document.getElementById('mark').focus(); }
 });
 
+/* Journal: cards on the page, full article in a pop-up panel. */
+function slugify(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+function hasBody(p){ return !!(p.body && String(p.body).trim()); }
+POSTS.forEach(function(p, i){ p.id = p.id || slugify(p.title) || ('post' + i); });
+
+/* Article text: a blank line starts a new paragraph. A line that starts with "## " is a subheading. */
+function articleHtml(text){
+  return String(text).trim().split(/\n\s*\n/).map(function(block){
+    block = block.trim();
+    if (/^##\s+/.test(block)) return '<h3>' + esc(block.replace(/^##\s+/, '')) + '</h3>';
+    return '<p>' + esc(block).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+}
+
 document.getElementById('posts').innerHTML = POSTS.map(function(p){
-  return '<a class="post" href="#journal"><div class="thumb" data-label="'+esc(p.art)+'"></div>'+
+  var inner = '<div class="thumb" data-label="'+esc(p.art)+'"></div>'+
     '<div class="eyebrow"><span>'+esc(p.tag)+'</span><span>'+esc(p.date)+'</span></div>'+
-    '<h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p></a>';
+    '<h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p>';
+  return hasBody(p)
+    ? '<a class="post" href="#post-'+esc(p.id)+'" data-id="'+esc(p.id)+'">'+inner+'</a>'
+    : '<a class="post" href="#journal">'+inner+'</a>';
 }).join('');
+
+var dlg = document.createElement('dialog');
+dlg.className = 'article';
+dlg.setAttribute('aria-labelledby', 'article-title');
+dlg.innerHTML = '<div class="article-inner">'+
+  '<button type="button" class="article-close" aria-label="Close article">&times;</button>'+
+  '<div class="eyebrow"></div><h2 id="article-title"></h2><div class="article-body"></div></div>';
+document.body.appendChild(dlg);
+var lastFocus = null;
+
+function openPost(id){
+  var p = POSTS.filter(function(x){ return x.id === id; })[0];
+  if (!p || !hasBody(p)) return;
+  dlg.querySelector('.eyebrow').innerHTML = '<span>'+esc(p.tag)+'</span><span>'+esc(p.date)+'</span>';
+  dlg.querySelector('h2').textContent = p.title;
+  dlg.querySelector('.article-body').innerHTML = articleHtml(p.body);
+  dlg.querySelector('.article-inner').scrollTop = 0;
+  if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); }
+}
+function syncHash(){
+  var m = /^#post-(.+)$/.exec(location.hash);
+  if (m) openPost(decodeURIComponent(m[1]));
+  else if (dlg.open) dlg.close();
+}
+document.getElementById('posts').addEventListener('click', function(e){
+  var a = e.target.closest('a.post[data-id]'); if (!a) return;
+  e.preventDefault();
+  location.hash = 'post-' + a.dataset.id;
+});
+dlg.addEventListener('click', function(e){
+  if (e.target === dlg || e.target.closest('.article-close')) dlg.close();
+});
+dlg.addEventListener('close', function(){
+  if (/^#post-/.test(location.hash)) location.hash = 'journal';
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
+});
+window.addEventListener('hashchange', syncHash);
+syncHash();
 
 document.getElementById('form').addEventListener('submit', function(e){
   e.preventDefault();
