@@ -113,7 +113,31 @@ syncHash();
 
 document.getElementById('form').addEventListener('submit', function(e){
   e.preventDefault();
-  document.getElementById('msg').textContent = 'Template only. Connect an email service to collect signups.';
+  var form = e.target;
+  var input = form.querySelector('input[type="email"]');
+  var msg = document.getElementById('msg');
+  var email = input ? input.value.trim() : '';
+  if (!email) { msg.textContent = 'Enter your email address.'; return; }
+
+  var btn = form.querySelector('button');
+  if (btn) btn.disabled = true;
+  msg.textContent = 'Sending...';
+
+  var data = new FormData();
+  data.append('email', email);
+
+  fetch('https://buttondown.com/api/emails/embed-subscribe/tulbox', {
+    method: 'POST',
+    body: data,
+    mode: 'no-cors'
+  }).then(function(){
+    form.reset();
+    msg.textContent = 'Almost done. Check your inbox and confirm your email to start getting the weekly workout.';
+  }).catch(function(){
+    msg.textContent = 'Something went wrong. Try again.';
+  }).then(function(){
+    if (btn) btn.disabled = false;
+  });
 });
 renderTier();
 render();
